@@ -102,8 +102,25 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div ref={contact} className="h-screen">
-        
+      <div ref={contact} className="flex h-screen items-center justify-center">
+        <div className="flex flex-col md:flex-row w-1/2 min-w-min h-40 rounded-xl shadow p-4 text-nowrap">
+          <div className="flex flex-col w-1/3 min-w-min p-4">
+            <h2 className="font-semibold">Call us</h2>
+            <p className="text-sm text-gray-600 pt-1">(971) 645-5401</p>
+            <a className="text-sm font-semibold text-[#8F5CDB] pt-8" href="tel:9716455401">Give us a call</a>
+          </div>
+          <div className="flex flex-col w-1/3 min-w-min border-x p-4">
+            <h2 className="font-semibold">Email us</h2>
+            <p className="text-sm text-gray-600 pt-1">ashley@senioronesource.net</p>
+            <a className="text-sm font-semibold text-[#8F5CDB] pt-8" href="mailto:ashley@senioronesource.net">Send us an email</a>
+          </div>
+          <div className="flex flex-col w-1/3 min-w-min p-4">
+            <h2 className="font-semibold">Visit us</h2>
+            <p className="text-sm text-gray-600 pt-1">420 10th St</p>
+            <p className="text-sm text-gray-600">Lake Oswego, OR 97034</p>
+            <a className="text-sm font-semibold text-[#8F5CDB] pt-3" href="https://maps.app.goo.gl/jeqCvGgQE2VGa2iEA" target="_blank">View our location</a>
+          </div>
+        </div>
       </div>
     </div>
   )
