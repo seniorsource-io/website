@@ -6,7 +6,7 @@ interface NavbarProps {
   contactRef: React.RefObject<HTMLDivElement>
 }
 
-export default function Navbar({ homeRef, aboutRef, contactRef }: NavbarProps) {
+export default function Navbar({ homeRef, servicesRef, aboutRef, contactRef }: NavbarProps) {
   return (
     <nav className="fixed h-16 w-full z-50 bg-white px-4 md:px-20 py-4">
       <div className="flex items-center justify-between">
@@ -22,6 +22,10 @@ export default function Navbar({ homeRef, aboutRef, contactRef }: NavbarProps) {
             className="hover:text-gray-600 cursor-pointer"
             onClick={() => {homeRef.current?.scrollIntoView({ behavior: "smooth" })}}
           >Home</div>
+          <div 
+            className="hover:text-gray-600 cursor-pointer"
+            onClick={() => {servicesRef.current?.scrollIntoView({ behavior: "smooth" })}}
+          >Services</div>
           <div 
             className="hover:text-gray-600 cursor-pointer"
             onClick={() => {aboutRef.current?.scrollIntoView({ behavior: "smooth" })}}

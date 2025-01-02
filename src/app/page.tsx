@@ -4,24 +4,36 @@ import { useRef } from "react"
 import Image from "next/image"
 import Navbar from "@/components/navbar"
 import { Button } from "@/components/ui/button"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import {
+  Card,
+  CardContent
+} from "@/components/ui/card"
 
 export default function Home() {
 
   const home = useRef(null)
+  const services = useRef(null)
   const about = useRef(null)
   const contact = useRef(null)
 
   return (
     <div>
-      <Navbar homeRef={home} aboutRef={about} contactRef={contact} />
-      <div ref={home} className="flex w-screen h-screen md:items-center px-4 pt-20">
+      <Navbar homeRef={home} servicesRef={services} aboutRef={about} contactRef={contact} />
+      <div ref={home} className="flex w-screen min-h-min h-screen md:items-center px-4 pt-20">
         <div className="flex flex-col md:flex-row w-screen md:pl-24">
           <div className="w-full md:w-[600px]">
-            <h3 className="text-[#8F5CDB] font-semibold text-sm md:text-base">
+            <h2 className="text-[#8F5CDB] font-semibold text-sm md:text-base">
               SENIOR CARE SERVICES
-            </h3>
-            <h1 className="flex flex-col pt-2 pb-4 text-4xl md:text-6xl font-bold text-nowrap">
-              <span>Best elder care for</span>
+            </h2>
+            <h1 className="flex flex-col pt-2 pb-4 text-4xl md:text-6xl font-semibold text-nowrap">
+              <span>Best elder care for </span>
               <span>your loved ones</span>
             </h1>
             <div className="text-sm md:text-base pb-4 text-nowrap">
@@ -41,11 +53,11 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div ref={about} className="flex flex-col w-screen h-screen md:items-center px-4 pt-20 md:pt-20">
-        <div className="md:text-nowrap">
+      <div ref={services} className="flex flex-col w-screen h-screen md:items-center px-4 pt-20 md:pt-20">
+        <div className="w-1/2">
           <h3 className="text-[#8F5CDB] font-semibold text-xs md:text-sm">OUR SERVICES</h3>
-          <h1 className="py-2 text-2xl md:text-4xl font-bold">A wide range of services</h1>
-          <p>Elit amet enim, pretium consequat lectus odio ut sed enim at level adipiscing orci sed aliquam craset, gravida elementum non egestas.</p>
+          <h1 className="py-2 text-2xl md:text-4xl font-semibold">A wide range of services</h1>
+          <p className="text-gray-600">Elit amet enim, pretium consequat lectus odio ut sed enim at level adipiscing orci sed aliquam craset, gravida elementum non egestas.</p>
         </div>
         <div className="max-w-fit grid grid-cols-1 md:grid-cols-2 gap-4 gap-y-24 pt-8">
           <div className="relative">
@@ -57,7 +69,7 @@ export default function Home() {
               alt="home care"
             />
             <div className="absolute w-[90%] h-32 top-44 bg-white shadow-lg rounded-tr-xl rounded-bl-xl rounded-br-xl px-4 pt-6">
-              <h2 className="font-bold">Home Care</h2>
+              <h2 className="font-semibold">Home Care</h2>
               <p className="text-xs text-gray-600">Elit amet enim, pretium consequat lectus odio ut sed enim level adipiscing sed aliquam craset.</p>
             </div>
           </div>
@@ -70,7 +82,7 @@ export default function Home() {
               alt="home care"
             />
             <div className="absolute w-[90%] h-32 top-44 bg-white shadow-lg rounded-tr-xl rounded-bl-xl rounded-br-xl px-4 pt-6">
-              <h2 className="font-bold">Special needs care</h2>
+              <h2 className="font-semibold">Special needs care</h2>
               <p className="text-xs text-gray-600">Elit amet enim, pretium consequat lectus odio ut sed enim level adipiscing sed aliquam craset.</p>
             </div>
           </div>
@@ -83,7 +95,7 @@ export default function Home() {
               alt="home care"
             />
             <div className="absolute w-[90%] h-32 top-44 bg-white shadow-lg rounded-tr-xl rounded-bl-xl rounded-br-xl px-4 pt-6">
-              <h2 className="font-bold">Memory care</h2>
+              <h2 className="font-semibold">Memory care</h2>
               <p className="text-xs text-gray-600">Elit amet enim, pretium consequat lectus odio ut sed enim level adipiscing sed aliquam craset.</p>
             </div>
           </div>
@@ -96,13 +108,107 @@ export default function Home() {
               alt="home care"
             />
             <div className="absolute w-[90%] h-32 top-44 bg-white shadow-lg rounded-tr-xl rounded-bl-xl rounded-br-xl px-4 pt-6">
-              <h2 className="font-bold">Weekly activities</h2>
+              <h2 className="font-semibold">Weekly activities</h2>
               <p className="text-xs text-gray-600">Elit amet enim, pretium consequat lectus odio ut sed enim level adipiscing sed aliquam craset.</p>
             </div>
           </div>
         </div>
       </div>
-      <div ref={contact} className="flex h-screen items-center justify-center">
+      <div ref={about} className="flex flex-col min-h-min h-screen items-center justify-center">
+        <h2 className="text-sm font-semibold text-[#8F5CDB]">TESTIMONIALS</h2>
+        <h1 className="flex flex-col items-center pt-2 pb-4 text-2xl md:text-4xl font-semibold text-nowrap">
+          <span>Don't take our word, </span>
+          <span>take theirs</span>
+        </h1>
+        <Carousel className="w-2/3">
+          <CarouselContent>
+            <CarouselItem>
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex w-full h-[400px] p-12">
+                    <div className="flex flex-col justify-center w-2/3">
+                      <svg width="54" height="42" viewBox="0 0 54 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M29.108 0.492188V12.1772C29.108 15.5376 29.7572 19.0316 31.0555 22.6593C32.3157 26.2489 34.0531 29.6856 36.2679 32.9697C38.4827 36.2155 41.003 39.0031 43.8288 41.3325L53.4518 35.089C51.3515 31.9195 49.5186 28.5018 47.953 24.836C46.3873 21.1319 45.6045 16.9505 45.6045 12.2918V0.492188H29.108ZM0.181873 0.492188V12.1772C0.181873 15.5376 0.831039 19.0316 2.12937 22.6593C3.38952 26.2489 5.127 29.6856 7.3418 32.9697C9.55661 36.2155 12.0578 39.0031 14.8454 41.3325L24.4684 35.089C22.4063 31.9195 20.5925 28.5018 19.0268 24.836C17.4612 21.1319 16.6784 16.9505 16.6784 12.2918V0.492188H0.181873Z" fill="#8F5CDB"/>
+                      </svg>
+                      <p className="text-gray-600 pb-8 pt-6">Duis aute irure dolor in reprehenderit in volupta velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.”</p>
+                      <footer>
+                        <span className="block font-semibold">Sophie Moore</span>
+                        <span className="block text-[#8F5CDB]">Hillsboro, OR</span>
+                      </footer>
+                    </div>
+                    <div className="hidden md:flex w-1/3 h-full items-center justify-center">
+                      <Image 
+                        className="rounded-lg max-h-64 max-w-64"
+                        src="/instagram_default.jpg"
+                        width={340}
+                        height={340}
+                        alt="candid"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex w-full h-[400px] p-12">
+                    <div className="flex flex-col justify-center w-2/3">
+                      <svg width="54" height="42" viewBox="0 0 54 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M29.108 0.492188V12.1772C29.108 15.5376 29.7572 19.0316 31.0555 22.6593C32.3157 26.2489 34.0531 29.6856 36.2679 32.9697C38.4827 36.2155 41.003 39.0031 43.8288 41.3325L53.4518 35.089C51.3515 31.9195 49.5186 28.5018 47.953 24.836C46.3873 21.1319 45.6045 16.9505 45.6045 12.2918V0.492188H29.108ZM0.181873 0.492188V12.1772C0.181873 15.5376 0.831039 19.0316 2.12937 22.6593C3.38952 26.2489 5.127 29.6856 7.3418 32.9697C9.55661 36.2155 12.0578 39.0031 14.8454 41.3325L24.4684 35.089C22.4063 31.9195 20.5925 28.5018 19.0268 24.836C17.4612 21.1319 16.6784 16.9505 16.6784 12.2918V0.492188H0.181873Z" fill="#8F5CDB"/>
+                      </svg>
+                      <p className="text-gray-600 pb-8 pt-6">Duis aute irure dolor in reprehenderit in volupta velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.”</p>
+                      <footer>
+                        <span className="block font-semibold">Sophie Moore</span>
+                        <span className="block text-[#8F5CDB]">Hillsboro, OR</span>
+                      </footer>
+                    </div>
+                    <div className="hidden md:flex w-1/3 h-full items-center justify-center">
+                      <Image 
+                        className="rounded-lg max-h-64 max-w-64"
+                        src="/instagram_default.jpg"
+                        width={340}
+                        height={340}
+                        alt="candid"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="p-1">
+                <Card>
+                  <CardContent className="flex w-full h-[400px] p-12">
+                    <div className="flex flex-col justify-center w-2/3">
+                      <svg width="54" height="42" viewBox="0 0 54 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M29.108 0.492188V12.1772C29.108 15.5376 29.7572 19.0316 31.0555 22.6593C32.3157 26.2489 34.0531 29.6856 36.2679 32.9697C38.4827 36.2155 41.003 39.0031 43.8288 41.3325L53.4518 35.089C51.3515 31.9195 49.5186 28.5018 47.953 24.836C46.3873 21.1319 45.6045 16.9505 45.6045 12.2918V0.492188H29.108ZM0.181873 0.492188V12.1772C0.181873 15.5376 0.831039 19.0316 2.12937 22.6593C3.38952 26.2489 5.127 29.6856 7.3418 32.9697C9.55661 36.2155 12.0578 39.0031 14.8454 41.3325L24.4684 35.089C22.4063 31.9195 20.5925 28.5018 19.0268 24.836C17.4612 21.1319 16.6784 16.9505 16.6784 12.2918V0.492188H0.181873Z" fill="#8F5CDB"/>
+                      </svg>
+                      <p className="text-gray-600 pb-8 pt-6">Duis aute irure dolor in reprehenderit in volupta velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident.”</p>
+                      <footer>
+                        <span className="block font-semibold">Sophie Moore</span>
+                        <span className="block text-[#8F5CDB]">Hillsboro, OR</span>
+                      </footer>
+                    </div>
+                    <div className="hidden md:flex w-1/3 h-full items-center justify-center">
+                      <Image 
+                        className="rounded-lg max-h-64 max-w-64"
+                        src="/instagram_default.jpg"
+                        width={340}
+                        height={340}
+                        alt="candid"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
+      <div ref={contact} className="flex min-h-min h-screen items-center justify-center">
         <div className="flex flex-col md:flex-row w-1/2 min-w-min h-40 rounded-xl shadow p-4 text-nowrap">
           <div className="flex flex-col w-1/3 min-w-min p-4">
             <h2 className="font-semibold">Call us</h2>
